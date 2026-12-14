@@ -1,0 +1,416 @@
+{
+  "status": "Commit 2acc57a0 is the head of closed pull request 292. Not merged.",
+  "commit": "2acc57a0499bbcb4839276fa8ec9b521f28c0224",
+  "commit_subject": "Speed up MVE im2col and the four-row s8 GEMM",
+  "pull_request": "https://github.com/ARM-software/CMSIS-NN/pull/292",
+  "branch": "https://github.com/jameslavrenz/CMSIS-NN/tree/mve-convolve-s8-row-copy",
+  "what_changed": "Helium im2col copies a contiguous kernel row, and the four-row GEMM loads each weight chunk at the start of the loop body instead of prefetching the next chunk.",
+  "hardware": {
+    "board": "Renesas FPB-RA8E1",
+    "cpu": "Cortex-M85",
+    "clock_hz": 360000000,
+    "icache": true,
+    "dcache": true,
+    "mve": true
+  },
+  "compiler": "Arm Compiler for Embedded 6.24",
+  "flags": "-Ofast -mcpu=cortex-m85 -mthumb -mfloat-abi=hard -mfpu=fpv5-sp-d16",
+  "method": "One warmup call, then the median of 9 samples. Interrupts masked during each sample. Operator sums multiply a repeated layer by its repeat count. This is a sum of CMSIS-NN operator calls, not a TensorFlow Lite Micro Invoke().",
+  "correctness": "CHECKOK on every changed 3x3 convolution: the optimized output matched the original output. Unchanged operators are timed once and not recompared.",
+  "scope_note": "The baseline calls the upstream convolution and the upstream GEMM. The optimized side is this commit, so the model sums include both the im2col change and the GEMM load placement. They are not an im2col-only result.",
+  "sums": [
+    {
+      "model": "resnet",
+      "baseline_cycles": 4356488,
+      "optimized_cycles": 4226329
+    },
+    {
+      "model": "vww",
+      "baseline_cycles": 5824549,
+      "optimized_cycles": 5643503
+    },
+    {
+      "model": "kws",
+      "baseline_cycles": 1697811,
+      "optimized_cycles": 1674267
+    },
+    {
+      "model": "ad",
+      "baseline_cycles": 123383,
+      "optimized_cycles": 123383
+    }
+  ],
+  "layers": [
+    {
+      "model": "resnet",
+      "operator": "conv0",
+      "baseline_cycles": 442062,
+      "optimized_cycles": 367211,
+      "repeat": 1
+    },
+    {
+      "model": "resnet",
+      "operator": "conv1",
+      "baseline_cycles": 721993,
+      "optimized_cycles": 700684,
+      "repeat": 1
+    },
+    {
+      "model": "resnet",
+      "operator": "conv2",
+      "baseline_cycles": 722044,
+      "optimized_cycles": 700645,
+      "repeat": 1
+    },
+    {
+      "model": "resnet",
+      "operator": "add0",
+      "baseline_cycles": 237092,
+      "optimized_cycles": 237092,
+      "repeat": 1
+    },
+    {
+      "model": "resnet",
+      "operator": "conv3",
+      "baseline_cycles": 324490,
+      "optimized_cycles": 316637,
+      "repeat": 1
+    },
+    {
+      "model": "resnet",
+      "operator": "conv4",
+      "baseline_cycles": 551965,
+      "optimized_cycles": 548443,
+      "repeat": 1
+    },
+    {
+      "model": "resnet",
+      "operator": "conv5",
+      "baseline_cycles": 112025,
+      "optimized_cycles": 112025,
+      "repeat": 1
+    },
+    {
+      "model": "resnet",
+      "operator": "add1",
+      "baseline_cycles": 116500,
+      "optimized_cycles": 116500,
+      "repeat": 1
+    },
+    {
+      "model": "resnet",
+      "operator": "conv6",
+      "baseline_cycles": 321429,
+      "optimized_cycles": 320399,
+      "repeat": 1
+    },
+    {
+      "model": "resnet",
+      "operator": "conv7",
+      "baseline_cycles": 681212,
+      "optimized_cycles": 681017,
+      "repeat": 1
+    },
+    {
+      "model": "resnet",
+      "operator": "conv8",
+      "baseline_cycles": 64300,
+      "optimized_cycles": 64300,
+      "repeat": 1
+    },
+    {
+      "model": "resnet",
+      "operator": "add2",
+      "baseline_cycles": 52379,
+      "optimized_cycles": 52379,
+      "repeat": 1
+    },
+    {
+      "model": "resnet",
+      "operator": "pool",
+      "baseline_cycles": 6760,
+      "optimized_cycles": 6760,
+      "repeat": 1
+    },
+    {
+      "model": "resnet",
+      "operator": "fc",
+      "baseline_cycles": 583,
+      "optimized_cycles": 583,
+      "repeat": 1
+    },
+    {
+      "model": "resnet",
+      "operator": "softmax",
+      "baseline_cycles": 1654,
+      "optimized_cycles": 1654,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "conv1",
+      "baseline_cycles": 696254,
+      "optimized_cycles": 515208,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "dw1",
+      "baseline_cycles": 679350,
+      "optimized_cycles": 679350,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "pw1",
+      "baseline_cycles": 491374,
+      "optimized_cycles": 491374,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "dw2",
+      "baseline_cycles": 269268,
+      "optimized_cycles": 269268,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "pw2",
+      "baseline_cycles": 243490,
+      "optimized_cycles": 243490,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "dw3",
+      "baseline_cycles": 479633,
+      "optimized_cycles": 479633,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "pw3",
+      "baseline_cycles": 295540,
+      "optimized_cycles": 295540,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "dw4",
+      "baseline_cycles": 122073,
+      "optimized_cycles": 122073,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "pw4",
+      "baseline_cycles": 142930,
+      "optimized_cycles": 142930,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "dw5",
+      "baseline_cycles": 227976,
+      "optimized_cycles": 227976,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "pw5",
+      "baseline_cycles": 195769,
+      "optimized_cycles": 195769,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "dw6",
+      "baseline_cycles": 58598,
+      "optimized_cycles": 58598,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "pw6",
+      "baseline_cycles": 96936,
+      "optimized_cycles": 96936,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "dw7",
+      "baseline_cycles": 116588,
+      "optimized_cycles": 116588,
+      "repeat": 5
+    },
+    {
+      "model": "vww",
+      "operator": "pw7",
+      "baseline_cycles": 169399,
+      "optimized_cycles": 169399,
+      "repeat": 5
+    },
+    {
+      "model": "vww",
+      "operator": "dw8",
+      "baseline_cycles": 32061,
+      "optimized_cycles": 32061,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "pw8",
+      "baseline_cycles": 106110,
+      "optimized_cycles": 106110,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "dw9",
+      "baseline_cycles": 60752,
+      "optimized_cycles": 60752,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "pw9",
+      "baseline_cycles": 188536,
+      "optimized_cycles": 188536,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "pool",
+      "baseline_cycles": 6412,
+      "optimized_cycles": 6412,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "fc",
+      "baseline_cycles": 511,
+      "optimized_cycles": 511,
+      "repeat": 1
+    },
+    {
+      "model": "vww",
+      "operator": "softmax",
+      "baseline_cycles": 1041,
+      "optimized_cycles": 1041,
+      "repeat": 1
+    },
+    {
+      "model": "kws",
+      "operator": "conv1",
+      "baseline_cycles": 211420,
+      "optimized_cycles": 187876,
+      "repeat": 1
+    },
+    {
+      "model": "kws",
+      "operator": "dw1",
+      "baseline_cycles": 197441,
+      "optimized_cycles": 197441,
+      "repeat": 4
+    },
+    {
+      "model": "kws",
+      "operator": "pw1",
+      "baseline_cycles": 170557,
+      "optimized_cycles": 170557,
+      "repeat": 4
+    },
+    {
+      "model": "kws",
+      "operator": "pool",
+      "baseline_cycles": 12340,
+      "optimized_cycles": 12340,
+      "repeat": 1
+    },
+    {
+      "model": "kws",
+      "operator": "fc",
+      "baseline_cycles": 585,
+      "optimized_cycles": 585,
+      "repeat": 1
+    },
+    {
+      "model": "kws",
+      "operator": "softmax",
+      "baseline_cycles": 1474,
+      "optimized_cycles": 1474,
+      "repeat": 1
+    },
+    {
+      "model": "ad",
+      "operator": "fc0",
+      "baseline_cycles": 39760,
+      "optimized_cycles": 39760,
+      "repeat": 1
+    },
+    {
+      "model": "ad",
+      "operator": "fc1",
+      "baseline_cycles": 5809,
+      "optimized_cycles": 5809,
+      "repeat": 1
+    },
+    {
+      "model": "ad",
+      "operator": "fc2",
+      "baseline_cycles": 5833,
+      "optimized_cycles": 5833,
+      "repeat": 1
+    },
+    {
+      "model": "ad",
+      "operator": "fc3",
+      "baseline_cycles": 5614,
+      "optimized_cycles": 5614,
+      "repeat": 1
+    },
+    {
+      "model": "ad",
+      "operator": "fc4",
+      "baseline_cycles": 580,
+      "optimized_cycles": 580,
+      "repeat": 1
+    },
+    {
+      "model": "ad",
+      "operator": "fc5",
+      "baseline_cycles": 1768,
+      "optimized_cycles": 1768,
+      "repeat": 1
+    },
+    {
+      "model": "ad",
+      "operator": "fc6",
+      "baseline_cycles": 5848,
+      "optimized_cycles": 5848,
+      "repeat": 1
+    },
+    {
+      "model": "ad",
+      "operator": "fc7",
+      "baseline_cycles": 5786,
+      "optimized_cycles": 5786,
+      "repeat": 1
+    },
+    {
+      "model": "ad",
+      "operator": "fc8",
+      "baseline_cycles": 5617,
+      "optimized_cycles": 5617,
+      "repeat": 1
+    },
+    {
+      "model": "ad",
+      "operator": "fc9",
+      "baseline_cycles": 46768,
+      "optimized_cycles": 46768,
+      "repeat": 1
+    }
+  ]
+}

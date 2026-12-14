@@ -1,0 +1,149 @@
+{
+  "note": "Bounds-safe fully connected kernel paired with the upstream Helium capture. Headline session figures are in fc-summary.json.",
+  "rows": [
+    {
+      "batch": 1,
+      "n": 334,
+      "geomean": 1.0082,
+      "median": 1.0078,
+      "tiled_n": 0,
+      "tiled_geomean": null
+    },
+    {
+      "batch": 2,
+      "n": 106,
+      "geomean": 1.0002,
+      "median": 1.0012,
+      "tiled_n": 0,
+      "tiled_geomean": null
+    },
+    {
+      "batch": 3,
+      "n": 106,
+      "geomean": 0.9977,
+      "median": 1.0013,
+      "tiled_n": 0,
+      "tiled_geomean": null
+    },
+    {
+      "batch": 4,
+      "n": 328,
+      "geomean": 1.5651,
+      "median": 1.6252,
+      "tiled_n": 280,
+      "tiled_geomean": 1.6889
+    },
+    {
+      "batch": 5,
+      "n": 106,
+      "geomean": 1.4175,
+      "median": 1.4789,
+      "tiled_n": 88,
+      "tiled_geomean": 1.52
+    },
+    {
+      "batch": 6,
+      "n": 106,
+      "geomean": 1.369,
+      "median": 1.3878,
+      "tiled_n": 88,
+      "tiled_geomean": 1.4589
+    },
+    {
+      "batch": 7,
+      "n": 44,
+      "geomean": 1.3109,
+      "median": 1.3223,
+      "tiled_n": 42,
+      "tiled_geomean": 1.3278
+    },
+    {
+      "batch": 8,
+      "n": 328,
+      "geomean": 1.6107,
+      "median": 1.6944,
+      "tiled_n": 280,
+      "tiled_geomean": 1.7479
+    },
+    {
+      "batch": 9,
+      "n": 44,
+      "geomean": 1.5529,
+      "median": 1.5821,
+      "tiled_n": 42,
+      "tiled_geomean": 1.5863
+    },
+    {
+      "batch": 12,
+      "n": 44,
+      "geomean": 1.6596,
+      "median": 1.711,
+      "tiled_n": 42,
+      "tiled_geomean": 1.6996
+    },
+    {
+      "batch": 15,
+      "n": 44,
+      "geomean": 1.4951,
+      "median": 1.4866,
+      "tiled_n": 42,
+      "tiled_geomean": 1.5238
+    },
+    {
+      "batch": 16,
+      "n": 313,
+      "geomean": 1.6313,
+      "median": 1.7079,
+      "tiled_n": 271,
+      "tiled_geomean": 1.7603
+    },
+    {
+      "batch": 17,
+      "n": 44,
+      "geomean": 1.6231,
+      "median": 1.6424,
+      "tiled_n": 42,
+      "tiled_geomean": 1.6609
+    },
+    {
+      "batch": 24,
+      "n": 44,
+      "geomean": 1.6725,
+      "median": 1.6914,
+      "tiled_n": 42,
+      "tiled_geomean": 1.7138
+    },
+    {
+      "batch": 31,
+      "n": 44,
+      "geomean": 1.5982,
+      "median": 1.5886,
+      "tiled_n": 42,
+      "tiled_geomean": 1.6343
+    },
+    {
+      "batch": 32,
+      "n": 44,
+      "geomean": 1.6764,
+      "median": 1.6749,
+      "tiled_n": 42,
+      "tiled_geomean": 1.7176
+    },
+    {
+      "batch": 48,
+      "n": 44,
+      "geomean": 1.6788,
+      "median": 1.6687,
+      "tiled_n": 42,
+      "tiled_geomean": 1.72
+    },
+    {
+      "batch": 64,
+      "n": 44,
+      "geomean": 1.6838,
+      "median": 1.6694,
+      "tiled_n": 42,
+      "tiled_geomean": 1.7256
+    }
+  ]
+}

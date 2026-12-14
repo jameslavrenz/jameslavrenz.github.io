@@ -1,0 +1,100 @@
+{
+  "title": "Im2col row copy only. GEMM kernel not modified.",
+  "baseline_commit": "41e6a8728c7ffafd2bad5658d0fa09887bceae34",
+  "compiler": "GCC 16.2.0",
+  "flags": "-O2 -mcpu=cortex-m85 -mthumb -mfloat-abi=hard -mfpu=auto",
+  "hardware": "Renesas FPB-RA8E1, Cortex-M85, 360 MHz, instruction and data caches on, weights and activations in SRAM, code in flash",
+  "method": "SysTick at the CPU clock. One warmup, then the median of 9. CMSIS-NN operator sums, not a TensorFlow Lite Micro Invoke().",
+  "operator_sum": {
+    "baseline": 4885632,
+    "optimized": 4595362,
+    "speedup": 1.0632,
+    "reduction_percent": 5.941
+  },
+  "convolution_sum": {
+    "baseline": 4254107,
+    "optimized": 3963837,
+    "reduction_percent": 6.823
+  },
+  "model": "MLPerf Tiny ResNet, mlcommons/tiny v1.1, pretrainedResnet_quant.tflite",
+  "layers": [
+    {
+      "operator": "conv0",
+      "input": "32x32x3",
+      "kernel": "3x3",
+      "stride": 1,
+      "channels": "3 to 16",
+      "baseline_cycles": 548197,
+      "optimized_cycles": 444307,
+      "speedup": 1.2338,
+      "reduction_percent": 18.951
+    },
+    {
+      "operator": "conv1",
+      "input": "32x32x16",
+      "kernel": "3x3",
+      "stride": 1,
+      "channels": "16 to 16",
+      "baseline_cycles": 852835,
+      "optimized_cycles": 786751,
+      "speedup": 1.084,
+      "reduction_percent": 7.749
+    },
+    {
+      "operator": "conv2",
+      "input": "32x32x16",
+      "kernel": "3x3",
+      "stride": 1,
+      "channels": "16 to 16",
+      "baseline_cycles": 852338,
+      "optimized_cycles": 787120,
+      "speedup": 1.0829,
+      "reduction_percent": 7.652
+    },
+    {
+      "operator": "conv3",
+      "input": "32x32x16",
+      "kernel": "3x3",
+      "stride": 2,
+      "channels": "16 to 32",
+      "baseline_cycles": 364253,
+      "optimized_cycles": 344449,
+      "speedup": 1.0575,
+      "reduction_percent": 5.437
+    },
+    {
+      "operator": "conv4",
+      "input": "16x16x32",
+      "kernel": "3x3",
+      "stride": 1,
+      "channels": "32 to 32",
+      "baseline_cycles": 608335,
+      "optimized_cycles": 584362,
+      "speedup": 1.041,
+      "reduction_percent": 3.941
+    },
+    {
+      "operator": "conv6",
+      "input": "16x16x32",
+      "kernel": "3x3",
+      "stride": 2,
+      "channels": "32 to 64",
+      "baseline_cycles": 338141,
+      "optimized_cycles": 332841,
+      "speedup": 1.0159,
+      "reduction_percent": 1.567
+    },
+    {
+      "operator": "conv7",
+      "input": "8x8x64",
+      "kernel": "3x3",
+      "stride": 1,
+      "channels": "64 to 64",
+      "baseline_cycles": 690008,
+      "optimized_cycles": 684007,
+      "speedup": 1.0088,
+      "reduction_percent": 0.87
+    }
+  ],
+  "other_models_note": "Changing only the affected first convolution, and leaving every other measured operator at its baseline cost: visual wake words 6,737,302 to 6,486,400 cycles (3.72%); keyword spotting 1,907,552 to 1,862,172 cycles (2.38%)."
+}

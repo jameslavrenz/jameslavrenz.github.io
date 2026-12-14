@@ -1,0 +1,62 @@
+[
+  {
+    "quant": "tensor",
+    "batch": 1,
+    "accum": 256,
+    "outputs": 256,
+    "path": "gemv",
+    "baseline": 40758,
+    "optimized": 40205,
+    "speedup": 1.0138
+  },
+  {
+    "quant": "tensor",
+    "batch": 4,
+    "accum": 128,
+    "outputs": 128,
+    "path": "gemm",
+    "baseline": 33669,
+    "optimized": 19756,
+    "speedup": 1.7042
+  },
+  {
+    "quant": "tensor",
+    "batch": 8,
+    "accum": 256,
+    "outputs": 256,
+    "path": "gemm",
+    "baseline": 325015,
+    "optimized": 149675,
+    "speedup": 2.1715
+  },
+  {
+    "quant": "channel",
+    "batch": 8,
+    "accum": 256,
+    "outputs": 256,
+    "path": "gemm",
+    "baseline": 333597,
+    "optimized": 154704,
+    "speedup": 2.1564
+  },
+  {
+    "quant": "channel",
+    "batch": 64,
+    "accum": 15,
+    "outputs": 7,
+    "path": "gemm",
+    "baseline": 25819,
+    "optimized": 8598,
+    "speedup": 3.0029
+  },
+  {
+    "quant": "tensor",
+    "batch": 7,
+    "accum": 48,
+    "outputs": 64,
+    "path": "gemm",
+    "baseline": 13089,
+    "optimized": 12281,
+    "speedup": 1.0658
+  }
+]

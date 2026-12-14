@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>James Lavrenz — Senior Embedded Software Engineer</title>
+  <meta name="description" content="Senior embedded software engineer. C and C++, embedded Linux, RTOS, DSP, and performance optimization across microcontrollers, application processors, and GPUs.">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site">
+    <div class="wrap topbar">
+      <nav aria-label="Primary">
+        <a href="#work">Contributions</a>
+        <a href="#results">Results</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+      </nav>
+      <button class="theme" type="button" data-theme-toggle>Dark mode</button>
+    </div>
+  </header>
+  <main id="content">
+    <div class="wrap hero">
+      <p class="kicker">Embedded software · kernel performance</p>
+      <h1>James Lavrenz</h1>
+      <p class="role">Senior Embedded Software Engineer</p>
+      <p class="stack">C/C++ &nbsp;|&nbsp; Embedded Linux &nbsp;|&nbsp; RTOS &nbsp;|&nbsp; DSP &amp; AI &nbsp;|&nbsp; Performance Optimization</p>
+      <p class="lede">I work on the software that sits on the processor: firmware, runtimes, and the inner loops that dominate a cycle count. The same approach applies on a microcontroller, an application processor, or a GPU. Measure the kernel, change the data movement or the instruction schedule, and keep the numerical result.</p>
+      <div class="metrics" aria-label="Selected measured results">
+        <div class="metric">
+          <b>10.43%</b>
+          <span>Less aggregate NVFP4 GEMM time on an RTX PRO 6000, across 1,343 shapes. Open, approved, not merged.</span>
+        </div>
+        <div class="metric">
+          <b>40.7×</b>
+          <span>One ESP32-P4 int8 fully connected shape, kernel time, in a merged pull request. Not an end-to-end model result.</span>
+        </div>
+        <div class="metric">
+          <b>1.67×</b>
+          <span>Geometric mean on 1,427 Cortex-M85 fully connected shapes that take a tiled Helium path. Closed, not merged.</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="work">
+      <div class="wrap">
+        <h2>Selected engineering contributions</h2>
+        <p class="sub">Upstream pull requests. Status is the state on the upstream repository, not a claim that the change has shipped.</p>
+        <div class="cards">
+          <article class="card">
+            <p class="plat">NVIDIA · Blackwell SM120 · CUDA / CUTLASS</p>
+            <h3>TensorRT-LLM NVFP4 tile search</h3>
+            <p><span class="tag open">Open</span><span class="tag approved">Approved</span><span class="tag">Not merged</span></p>
+            <p><a href="https://github.com/NVIDIA/TensorRT-LLM/pull/23433">Pull request 23433</a> adds four SM120 NVFP4 tiles to the autotuner, after the three tiles already in the tree, so an existing tactic index still selects the same tile. CUTLASS itself is unchanged.</p>
+            <ul>
+              <li>RTX PRO 6000 Blackwell Server Edition, compute capability 12.0, 188 SMs.</li>
+              <li>1,343 aligned shapes. Aggregate time 48.903 ms to 43.803 ms, 10.43% less, 1.116×.</li>
+              <li>Largest single shape against the original three tiles: 3.13× at M=8, N=64, K=8192, 0.04793 ms to 0.01532 ms. The pull request text prints 1.77× for a different comparison, against three tiles plus <span class="mono">128×64×128</span>.</li>
+              <li>BF16 matched the CUTLASS host reference bit for bit on the compiled tiles, including aligned and partial shapes, three seeds, batch 2, split scales, and a per-column bias. FP16 and FP32 were checked on selected shapes. The timing sweep is BF16.</li>
+            </ul>
+            <p class="links"><a href="https://github.com/jameslavrenz/TensorRT-LLM">Fork</a><a href="https://github.com/NVIDIA/TensorRT-LLM/pull/23433">Upstream pull request</a></p>
+          </article>
+          <article class="card">
+            <p class="plat">Espressif · ESP32-S3 Xtensa · ESP32-P4 RISC-V</p>
+            <h3>ESP-NN int8 fully connected</h3>
+            <p><span class="tag merged">Merged</span> <a href="https://github.com/espressif/esp-nn/pull/46">#46</a> <a href="https://github.com/espressif/esp-nn/pull/60">#60</a> <a href="https://github.com/espressif/esp-nn/pull/63">#63</a> <span class="tag open">Open</span> <a href="https://github.com/espressif/esp-nn/pull/70">#70</a> <a href="https://github.com/espressif/esp-nn/pull/80">#80</a></p>
+            <p>Merged work evaluates a zero weight-zero-point batch as the existing 1×1 convolution, adds a weight-stationary batched kernel on the P4, and uses both cores on the original batch-1 API. Later dual-core batch and softmax splits are still open. #80 has requested changes. #45, #48, and #58 were closed without a merge.</p>
+            <ul>
+              <li>Kernel measurements on hardware. ESP32-S3 at 240 MHz. ESP32-P4 at 360 MHz, internal RAM.</li>
+              <li>Shape 64×128×256 in the merged #46 table: S3 10,269 µs to 2,546 µs (4.0×, two cores). The same shape on one S3 core is 2.44×. P4 55,324 µs to 1,359 µs (40.7×). The P4 “before” path is the portable per-row kernel on one core.</li>
+              <li>These are fully connected kernel times, not a complete model.</li>
+            </ul>
+            <p class="links"><a href="https://github.com/jameslavrenz/esp-nn">Fork</a><a href="https://github.com/espressif/esp-nn/pull/46">#46</a><a href="https://github.com/espressif/esp-nn/pull/60">#60</a><a href="https://github.com/espressif/esp-nn/pull/63">#63</a></p>
+          </article>
+          <article class="card">
+            <p class="plat">Arm · Cortex-M85 · Helium</p>
+            <h3>CMSIS-NN kernel experiments</h3>
+            <p><span class="tag closed">Closed, not merged</span> <a href="https://github.com/ARM-software/CMSIS-NN/pull/280">#280</a> <a href="https://github.com/ARM-software/CMSIS-NN/pull/288">#288</a> <a href="https://github.com/ARM-software/CMSIS-NN/pull/292">#292</a> <span class="tag open">Open</span> <a href="https://github.com/ARM-software/CMSIS-NN/pull/289">#289</a></p>
+            <p>Independent measurements on a Renesas FPB-RA8E1. The closed pull requests are retained as experiments. #289 is an open unit-test fix, not a kernel change. None of these performance results are merged, and none of them are an end-to-end inference claim.</p>
+            <ul>
+              <li>Batched int8 fully connected: 1.665× geometric mean on 1,427 tiled shapes, up to 3.003×. Batch 1 stays on the existing loop.</li>
+              <li>Int16 softmax: 2.65× geometric mean for rows of length 8 and longer. Kernel time only.</li>
+              <li>MLPerf Tiny operator sums with Arm Compiler 6.24 at <span class="mono">-Ofast</span>: ResNet 4,356,488 to 4,226,329 cycles, about 3.0%.</li>
+            </ul>
+            <p class="links"><a href="projects/cmsis-nn/">Benchmark page</a><a href="https://github.com/jameslavrenz/CMSIS-NN">Fork</a><a href="https://github.com/ARM-software/CMSIS-NN">Upstream</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="wrap">
+        <h2>Hardware-validated performance results</h2>
+        <p class="sub">Each figure is a kernel or an operator sum on the named board. A faster kernel is not reported here as a faster product.</p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th class="left">Where</th>
+                <th class="left">What was timed</th>
+                <th>Result</th>
+                <th class="left">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="left">RTX PRO 6000</td>
+                <td class="left">NVFP4 GEMM, 1,343 shapes</td>
+                <td>10.43% less aggregate time</td>
+                <td class="left">Open, approved</td>
+              </tr>
+              <tr>
+                <td class="left">ESP32-P4</td>
+                <td class="left">Int8 FC, 64×128×256</td>
+                <td>40.7× versus the per-row baseline</td>
+                <td class="left">Merged in #46</td>
+              </tr>
+              <tr>
+                <td class="left">ESP32-S3</td>
+                <td class="left">Same shape, two cores</td>
+                <td>4.0× (2.44× on one core)</td>
+                <td class="left">Merged in #46</td>
+              </tr>
+              <tr>
+                <td class="left">Cortex-M85</td>
+                <td class="left">Batched int8 FC, tiled shapes</td>
+                <td>1.665× geometric mean</td>
+                <td class="left">Closed, not merged</td>
+              </tr>
+              <tr>
+                <td class="left">Cortex-M85</td>
+                <td class="left">Int16 softmax, rows ≥ 8</td>
+                <td>2.65× geometric mean</td>
+                <td class="left">Closed, not merged</td>
+              </tr>
+              <tr>
+                <td class="left">Cortex-M85</td>
+                <td class="left">ResNet operator sum, Arm Compiler</td>
+                <td>3.0% fewer cycles</td>
+                <td class="left">Closed, not merged</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><a href="projects/cmsis-nn/">Cortex-M measurements, methodology, and charts</a></p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <h2>Independent engineering projects</h2>
+        <p class="sub">Libraries and systems written alongside the upstream kernel work.</p>
+        <div class="grid">
+          <article class="card">
+            <p class="plat">MCU, MPU, and host CPU</p>
+            <h3>NetKit</h3>
+            <p>An embedded-first inference engine with a C++26 API and a C23 API over the same runtime. Target profiles use CMSIS-NN, ESP-NN, NMSIS-NN, or XNNPACK. Float32 and int8 inference are implemented on the documented profiles. On-device peer numbers live in the repository’s status notes rather than on this page.</p>
+            <p class="links"><a href="https://github.com/NetKit-Labs/netkit">Repository</a></p>
+          </article>
+          <article class="card">
+            <p class="plat">Bare-metal MCU and embedded Linux MPU</p>
+            <h3>MemKit</h3>
+            <p>Containers for C and C++: ring buffers, lock-free queues, maps, and pools. Firmware uses caller-owned static or arena storage. MPU hosts can use heap or virtual-memory backing. The published timings are host measurements, not board results. The NetKit-Labs URL redirects to this repository.</p>
+            <p class="links"><a href="https://github.com/jameslavrenz/memkit">Repository</a></p>
+          </article>
+          <article class="card">
+            <p class="plat">nRF52840 · Cortex-M4F · Zephyr</p>
+            <h3>KWSKit</h3>
+            <p>Continuous keyword spotting on a 64 MHz Cortex-M4F. A PDM thread captures 16 kHz audio, CMSIS-DSP builds log-mel features, and an int8 TensorFlow Lite Micro model scores the word “yes.” A recorded session measured about 55.0 ms average inference. That is an observation from that build, not a worst-case execution-time bound.</p>
+            <p class="links"><a href="https://github.com/NetKit-Labs/kwskit">Repository</a></p>
+          </article>
+          <article class="card">
+            <p class="plat">AMD/Xilinx Zynq-7020 · FPGA</p>
+            <h3>NPUKit</h3>
+            <p>An 8×8 int8 output-stationary systolic array with AXI control and DMA, plus on-fabric transformer glue. MNIST was used to bring the fabric up. On the recorded robot-command transformer, the Cortex-A9 GEMM path was about 1.97 s per phrase and the FPGA offload was about 30.94 s, so the host path stayed the default. The interesting result is the measured partition, not a claim that the array beat the CPU.</p>
+            <p class="links"><a href="https://github.com/NetKit-Labs/npukit">Repository</a></p>
+          </article>
+          <article class="card">
+            <p class="plat">Arm Cortex-M · Helium</p>
+            <h3>CMSIS-NN experiments</h3>
+            <p>Hardware benchmarks for batched fully connected, int16 softmax, and int8 convolution on a Cortex-M85. The page separates kernel speedups from operator sums, and names the compiler and the commit for each series.</p>
+            <p class="links"><a href="projects/cmsis-nn/">Benchmark page</a><a href="https://github.com/jameslavrenz/CMSIS-NN">Fork</a></p>
+          </article>
+          <article class="card">
+            <p class="plat">GitHub</p>
+            <h3>Profiles</h3>
+            <p>Source for the projects above, plus smaller systems exercises that are not summarized here.</p>
+            <p class="links"><a href="https://github.com/jameslavrenz">jameslavrenz</a><a href="https://github.com/NetKit-Labs">NetKit-Labs</a><a href="https://www.linkedin.com/in/jameslavrenz/">LinkedIn</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <h2>Technical skills</h2>
+        <div class="expertise">
+          <div>
+            <h3>Languages and systems</h3>
+            <p>C and C++, including C23 and current C++. Embedded Linux, Zephyr, FreeRTOS, and bare-metal startup, drivers, and board bring-up.</p>
+          </div>
+          <div>
+            <h3>Processors</h3>
+            <p>Arm Cortex-M and Cortex-A, Helium and DSP extensions, Xtensa LX7 on ESP32-S3, RISC-V on ESP32-P4, and NVIDIA GPUs through CUDA.</p>
+          </div>
+          <div>
+            <h3>Performance work</h3>
+            <p>SIMD kernels, instruction scheduling, memory placement, multicore splits, quantized inference, and CUDA/CUTLASS autotuning. Results are reported with the baseline, the shape, and the aggregation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <p>James Lavrenz · <a href="https://github.com/jameslavrenz">GitHub</a> · <a href="https://www.linkedin.com/in/jameslavrenz/">LinkedIn</a></p>
+      <p>This page is a personal portfolio. Product names are used to identify the upstream projects and the hardware the measurements ran on.</p>
+    </div>
+  </footer>
+</body>
+</html>

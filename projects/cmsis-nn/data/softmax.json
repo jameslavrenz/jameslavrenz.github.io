@@ -1,0 +1,105 @@
+{
+  "status": "Closed pull request. Not merged. Experimental.",
+  "pull_request": "https://github.com/ARM-software/CMSIS-NN/pull/288",
+  "commit": "293341d778b5c7b46a6d1c0d08b03e781e84626c",
+  "branch": "https://github.com/jameslavrenz/CMSIS-NN/tree/softmax-s16-mve",
+  "hardware": "Renesas FPB-RA8E1, Cortex-M85, Helium",
+  "compiler": "arm-none-eabi-gcc 16.2.0",
+  "flags": "-O2 -mcpu=cortex-m85 -mthumb -mfloat-abi=hard -mfpu=auto",
+  "baseline": "Unmodified scalar arm_softmax_s16, same flags, compiler autovectorization included",
+  "shift": -2,
+  "multiplier": 1718013132,
+  "aggregation": "Minimum of four warm SysTick samples, interrupts masked",
+  "call_elements": 2048,
+  "sweep": {
+    "rows_ge_8_geomean": 2.65,
+    "multiples_of_8_geomean": 3.17,
+    "note": "Sweep geometric means cover the measured row set at this shift. The table is the selected lengths from that measurement, not the entire sweep."
+  },
+  "rows": [
+    {
+      "row_length": 1,
+      "baseline_cycles": 33871,
+      "optimized_cycles": 34078,
+      "speedup": 0.9939,
+      "reduction_percent": -0.611
+    },
+    {
+      "row_length": 2,
+      "baseline_cycles": 49687,
+      "optimized_cycles": 51289,
+      "speedup": 0.9688,
+      "reduction_percent": -3.224
+    },
+    {
+      "row_length": 4,
+      "baseline_cycles": 80257,
+      "optimized_cycles": 80908,
+      "speedup": 0.992,
+      "reduction_percent": -0.811
+    },
+    {
+      "row_length": 7,
+      "baseline_cycles": 128293,
+      "optimized_cycles": 126544,
+      "speedup": 1.0138,
+      "reduction_percent": 1.363
+    },
+    {
+      "row_length": 8,
+      "baseline_cycles": 143560,
+      "optimized_cycles": 63058,
+      "speedup": 2.2766,
+      "reduction_percent": 56.076
+    },
+    {
+      "row_length": 12,
+      "baseline_cycles": 205849,
+      "optimized_cycles": 131506,
+      "speedup": 1.5653,
+      "reduction_percent": 36.115
+    },
+    {
+      "row_length": 16,
+      "baseline_cycles": 270262,
+      "optimized_cycles": 100117,
+      "speedup": 2.6995,
+      "reduction_percent": 62.956
+    },
+    {
+      "row_length": 32,
+      "baseline_cycles": 520369,
+      "optimized_cycles": 169090,
+      "speedup": 3.0775,
+      "reduction_percent": 67.506
+    },
+    {
+      "row_length": 64,
+      "baseline_cycles": 510589,
+      "optimized_cycles": 154891,
+      "speedup": 3.2964,
+      "reduction_percent": 69.664
+    },
+    {
+      "row_length": 128,
+      "baseline_cycles": 505699,
+      "optimized_cycles": 147514,
+      "speedup": 3.4281,
+      "reduction_percent": 70.83
+    },
+    {
+      "row_length": 256,
+      "baseline_cycles": 503440,
+      "optimized_cycles": 143389,
+      "speedup": 3.511,
+      "reduction_percent": 71.518
+    },
+    {
+      "row_length": 1024,
+      "baseline_cycles": 501691,
+      "optimized_cycles": 140260,
+      "speedup": 3.5769,
+      "reduction_percent": 72.043
+    }
+  ]
+}

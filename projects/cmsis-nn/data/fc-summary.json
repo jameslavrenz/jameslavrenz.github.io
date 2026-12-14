@@ -1,0 +1,50 @@
+{
+  "id": "fc-s8-tiled",
+  "title": "INT8 batched fully connected, bounds-safe four-row Helium GEMM",
+  "status": "Closed pull request. Not merged. Experimental.",
+  "pull_request": "https://github.com/ARM-software/CMSIS-NN/pull/280",
+  "commit": "1846ca93a9acfa6ed27a5ffaa9ac60324fde37b2",
+  "branch": "https://github.com/jameslavrenz/CMSIS-NN/tree/batched-fc-s8-tiled-gemm",
+  "hardware": {
+    "board": "Renesas FPB-RA8E1",
+    "cpu": "Arm Cortex-M85",
+    "extensions": "Helium (MVE)",
+    "clock_hz": 360000000,
+    "icache_bytes": 16384,
+    "dcache_bytes": 16384,
+    "memory": "Weights and activations in SRAM"
+  },
+  "build": {
+    "flags": "-O3 -mcpu=cortex-m85",
+    "note": "The board log records these flags. The compiler name is not printed in that log."
+  },
+  "method": {
+    "baseline": "Existing public Helium fully connected function",
+    "aggregation": "Geometric mean and median of per-shape speedups. Shape cycles are steady-state minimums.",
+    "correctness": "4,955 board cases, 0 mismatches, in the bounds-safe kernel sweep. Public entry does not fault when an input or weight row ends at an inaccessible MPU region."
+  },
+  "session_report": {
+    "source": "Same-session comparison of the bounds-safe kernel against a same-day upstream capture.",
+    "shapes": 2167,
+    "all_geomean": 1.4,
+    "all_median": 1.461,
+    "tiled_shapes": 1427,
+    "tiled_geomean": 1.665,
+    "tiled_median": 1.666,
+    "tiled_min": 1.073,
+    "tiled_max": 3.003,
+    "gemv_shapes": 740,
+    "gemv_geomean": 1.002
+  },
+  "paired_logs": {
+    "source": "Bounds-safe kernel log paired shape-by-shape with the earlier upstream Helium capture used for the threshold study.",
+    "shapes": 2167,
+    "all_geomean": 1.4028,
+    "all_median": 1.4662,
+    "tiled_shapes": 1427,
+    "tiled_geomean": 1.6687,
+    "tiled_min": 1.0658,
+    "tiled_max": 3.0029
+  },
+  "scope": "Kernel time for arm_fully_connected_s8 and arm_fully_connected_per_channel_s8. Not an end-to-end network measurement. Cortex-M55 and Cortex-M52 were not timed."
+}
