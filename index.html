@@ -31,7 +31,7 @@
       <div class="metrics" aria-label="Selected measured results">
         <div class="metric">
           <b>10.43%</b>
-          <span>Less aggregate NVFP4 GEMM time on an RTX PRO 6000, across 1,343 shapes. Open, approved, not merged.</span>
+          <span>Less aggregate NVFP4 GEMM time on an RTX PRO 6000, across 1,343 shapes. Open, approved.</span>
         </div>
         <div class="metric">
           <b>40.7×</b>
@@ -39,7 +39,7 @@
         </div>
         <div class="metric">
           <b>1.67×</b>
-          <span>Geometric mean on 1,427 Cortex-M85 fully connected shapes that take a tiled Helium path. Closed, not merged.</span>
+          <span>Geometric mean on 1,427 Cortex-M85 fully connected shapes that take a tiled Helium path. Closed.</span>
         </div>
       </div>
     </div>
@@ -52,7 +52,7 @@
           <article class="card">
             <p class="plat">NVIDIA · Blackwell SM120 · CUDA / CUTLASS</p>
             <h3>TensorRT-LLM NVFP4 tile search</h3>
-            <p><span class="tag open">Open</span><span class="tag approved">Approved</span><span class="tag">Not merged</span></p>
+            <p><span class="tag open">Open</span><span class="tag approved">Approved</span></p>
             <p><a href="https://github.com/NVIDIA/TensorRT-LLM/pull/23433">Pull request 23433</a> adds four SM120 NVFP4 tiles to the autotuner, after the three tiles already in the tree, so an existing tactic index still selects the same tile. CUTLASS itself is unchanged.</p>
             <ul>
               <li>RTX PRO 6000 Blackwell Server Edition, compute capability 12.0, 188 SMs.</li>
@@ -77,7 +77,7 @@
           <article class="card">
             <p class="plat">Arm · Cortex-M85 · Helium</p>
             <h3>CMSIS-NN kernel experiments</h3>
-            <p><span class="tag closed">Closed, not merged</span> <a href="https://github.com/ARM-software/CMSIS-NN/pull/280">#280</a> <a href="https://github.com/ARM-software/CMSIS-NN/pull/288">#288</a> <a href="https://github.com/ARM-software/CMSIS-NN/pull/292">#292</a> <span class="tag open">Open</span> <a href="https://github.com/ARM-software/CMSIS-NN/pull/289">#289</a></p>
+            <p><span class="tag closed">Closed</span> <a href="https://github.com/ARM-software/CMSIS-NN/pull/280">#280</a> <a href="https://github.com/ARM-software/CMSIS-NN/pull/288">#288</a> <a href="https://github.com/ARM-software/CMSIS-NN/pull/292">#292</a> <span class="tag open">Open</span> <a href="https://github.com/ARM-software/CMSIS-NN/pull/289">#289</a></p>
             <p>Independent measurements on a Renesas FPB-RA8E1. The closed pull requests are retained as experiments. #289 is an open unit-test fix, not a kernel change. None of these performance results are merged, and none of them are an end-to-end inference claim.</p>
             <ul>
               <li>Batched int8 fully connected: 1.665× geometric mean on 1,427 tiled shapes, up to 3.003×. Batch 1 stays on the existing loop.</li>
@@ -127,19 +127,19 @@
                 <td class="left">Cortex-M85</td>
                 <td class="left">Batched int8 FC, tiled shapes</td>
                 <td>1.665× geometric mean</td>
-                <td class="left">Closed, not merged</td>
+                <td class="left">Closed</td>
               </tr>
               <tr>
                 <td class="left">Cortex-M85</td>
                 <td class="left">Int16 softmax, rows ≥ 8</td>
                 <td>2.65× geometric mean</td>
-                <td class="left">Closed, not merged</td>
+                <td class="left">Closed</td>
               </tr>
               <tr>
                 <td class="left">Cortex-M85</td>
                 <td class="left">ResNet operator sum, Arm Compiler</td>
                 <td>3.0% fewer cycles</td>
-                <td class="left">Closed, not merged</td>
+                <td class="left">Closed</td>
               </tr>
             </tbody>
           </table>
